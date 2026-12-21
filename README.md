@@ -6,8 +6,8 @@ TaskFlow is a task and list manager built for the ATF Warm-Up Exercise. You can 
 
 | | |
 |---|---|
-| **Live app** | _Not deployed yet. See [Deployment](#deployment)._ |
-| **Repository** | _Add the GitHub URL after pushing._ |
+| **Live app** | https://atf-todo.netlify.app |
+| **Repository** | https://github.com/FearlessBigJay/ATF-Todo-Warm-Up |
 | **Demo account** | Provided separately with the submission (never committed). |
 
 ---
@@ -63,7 +63,7 @@ TaskFlow is a task and list manager built for the ATF Warm-Up Exercise. You can 
 | Drag & drop | dnd-kit (pointer, touch and keyboard sensors) |
 | Testing | Vitest, React Testing Library, user-event, jsdom |
 | Quality | ESLint (typescript-eslint, react-hooks, jsx-a11y), `tsc` strict mode |
-| Hosting | Vercel (static SPA) + Supabase |
+| Hosting | Netlify (static SPA; Vercel config also included) + Supabase |
 
 ## Architecture
 
@@ -181,13 +181,18 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and the production b
 
 1. Apply `supabase/migrations/*.sql`. It enables RLS on every table.
 2. **Authentication → URL Configuration**
-   - *Site URL:* `https://<your-app>.vercel.app`
-   - *Redirect URLs:* `https://<your-app>.vercel.app/**` and `http://localhost:5173/**`
+   - *Site URL:* `https://atf-todo.netlify.app`
+   - *Redirect URLs:* `https://atf-todo.netlify.app/**` and `http://localhost:5173/**`
 3. **Authentication → Sign In / Providers → Email:** choose one:
    - **Turn off "Confirm email"** so new users can sign in immediately (recommended for judging), or
    - keep it on **and configure custom SMTP** (Authentication → Emails → SMTP). Supabase's built-in mailer only delivers to your project's team members and is limited to a few emails per hour, so without custom SMTP outside users never receive their link.
 
-### 2. Vercel
+### 2. Netlify (live) or Vercel
+
+**Netlify:** import the repo (build settings come from `netlify.toml`) and add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under Site configuration → Environment variables. `public/_redirects` handles SPA routing and `public/_headers` sets the security headers.
+
+**Vercel:**
+
 
 1. Push the repo to GitHub, then on vercel.com go to **Add New → Project** and import it. The framework (Vite) is detected from `vercel.json`.
 2. Add the environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (Production and Preview).
