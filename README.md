@@ -8,6 +8,7 @@ TaskFlow is a task and list manager built for the ATF Warm-Up Exercise. You can 
 |---|---|
 | **Live app** | https://atf-todo.netlify.app |
 | **Repository** | https://github.com/FearlessBigJay/ATF-Todo-Warm-Up |
+| **Demo video** | [Watch the TaskFlow walkthrough on Google Drive](https://drive.google.com/file/d/1whNncyerEqih9-z3Qd_yW-BGl7BlBb-C/view?usp=drivesdk) (a short tour of the live app: sign-up, lists, tasks and sign-out) |
 | **Demo account** | Provided separately with the submission (never committed). |
 
 ---
